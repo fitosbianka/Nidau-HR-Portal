@@ -1,11 +1,21 @@
 import { createServerClient } from '@supabase/ssr'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
+import { VORLAGE_COOKIE, vorlageCookieGueltig } from '@/lib/demo/konfig'
+import { istVorlageAnfrage } from '@/lib/demo/anfrage'
+import { vorlageClient } from '@/lib/demo/mock'
+import { holeVorlageBestand } from '@/lib/demo/daten'
 
 type CookieItem = { name: string; value: string; options?: Record<string, unknown> }
 
 export async function createClient() {
   const cookieStore = await cookies()
+
+  // Vorlage-Modus: Beispieldaten statt Datenbank — zurückschalten über
+  // VORLAGE_AKTIV in src/lib/demo/konfig.ts
+  if (vorlageCookieGueltig(cookieStore.get(VORLAGE_COOKIE)?.value)) {
+    return vorlageClient(holeVorlageBestand()) as unknown as ReturnType<typeof createServerClient>
+  }
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -37,6 +47,11 @@ export async function createClient() {
  * permissions with createClient() first.
  */
 export async function createAdminClient() {
+  // Vorlage-Modus: auch der Service-Client läuft gegen die Beispieldaten
+  if (await istVorlageAnfrage()) {
+    return vorlageClient(holeVorlageBestand()) as unknown as ReturnType<typeof createSupabaseClient>
+  }
+
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!key) {
     throw new Error(

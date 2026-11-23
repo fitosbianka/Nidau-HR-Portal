@@ -129,13 +129,15 @@ export function formatDateOptional(dateString: string | null | undefined): strin
 }
 
 // Format a number as Swiss francs (e.g. "CHF 8'500")
+// Bewusst ohne Intl.NumberFormat: dessen de-CH-Tausendertrenner hängt von
+// der ICU-Version ab (Server «’», Browser «'») — das gab auf der
+// Mitarbeiter-Detailseite einen Hydrations-Fehler. Haus-Format ist der
+// gerade Apostroph (CHF 12'351.50), wie in fmtChf.
 export function formatCHF(value: number | null | undefined): string {
   if (value == null) return '—'
-  return new Intl.NumberFormat('de-CH', {
-    style: 'currency',
-    currency: 'CHF',
-    maximumFractionDigits: 0,
-  }).format(value)
+  const gerundet = Math.round(value)
+  const gruppiert = Math.abs(gerundet).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "'")
+  return `CHF ${gerundet < 0 ? '-' : ''}${gruppiert}`
 }
 
 // Format a date-time string to Swiss date+time (e.g. "13.05.2026, 14:32")

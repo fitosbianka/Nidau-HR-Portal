@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { VORLAGE_COOKIE, vorlageCookieGueltig } from '@/lib/demo/konfig'
 
 type CookieItem = { name: string; value: string; options?: Record<string, unknown> }
 type Profile = { role: string; is_active: boolean; job_title: string | null }
@@ -15,6 +16,20 @@ function subAusToken(token: string | undefined): string | null {
 }
 
 export async function updateSession(request: NextRequest) {
+  // Vorlage-Modus: das Vorlage-Login ist ein Admin ohne Mitarbeiterprofil —
+  // alles führt in den Admin-Bereich, Supabase bleibt unangetastet.
+  // Zurückschalten über VORLAGE_AKTIV in src/lib/demo/konfig.ts
+  if (vorlageCookieGueltig(request.cookies.get(VORLAGE_COOKIE)?.value)) {
+    const pfad = request.nextUrl.pathname
+    if (pfad === '/' || pfad === '/login' || pfad.startsWith('/employee')) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/admin'
+      url.search = ''
+      return NextResponse.redirect(url)
+    }
+    return NextResponse.next({ request })
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(

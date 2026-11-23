@@ -5,6 +5,7 @@ import VersionsWaechter from '@/components/layout/VersionsWaechter'
 import FerienReminderPopup from '@/components/ferien/FerienReminderPopup'
 import { getFerienReminder } from '@/lib/ferien-reminder'
 import { PLAN_YEAR } from '@/lib/ferien-wuensche'
+import { istVorlageAnfrage } from '@/lib/demo/anfrage'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
@@ -22,8 +23,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (p?.role !== 'admin') redirect('/employee')
 
   // Best-effort: ein Aussetzer bei diesem Komfort-Hinweis darf nie das
-  // ganze Portal auf die Fehlerseite werfen
-  const ferienReminder = await getFerienReminder(await createAdminClient(), user.id).catch(() => null)
+  // ganze Portal auf die Fehlerseite werfen. Im Vorlage-Modus gibt es
+  // keine Erinnerungs-Popups.
+  const ferienReminder = (await istVorlageAnfrage())
+    ? null
+    : await getFerienReminder(await createAdminClient(), user.id).catch(() => null)
 
   return (
     <div className="min-h-screen bg-paper">

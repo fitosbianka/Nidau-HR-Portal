@@ -14,6 +14,7 @@ import { loadPersonalEintraege, type PersonalEintrag } from '@/lib/personal-data
 import { loadKontoEmployees } from '@/lib/konto-data'
 import { istExtern, ladeExterne } from '@/lib/externe'
 import { round2 } from '@/lib/ferien'
+import { istVorlageAnfrage } from '@/lib/demo/anfrage'
 
 export const dynamic = 'force-dynamic'
 
@@ -247,10 +248,14 @@ export default async function AdminStartPage() {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   })
 
+  // Vorlage-Modus: keine Erinnerungen auf der Startseite (und keine neuen),
+  // bis echte Einstellungen und Mitarbeitende im Portal sind
+  const vorlage = await istVorlageAnfrage()
+
   return (
     <div className="space-y-8">
       {/* ── Popup: fehlende Lohnabrechnungen (ab dem 23.) ── */}
-      {modulAktiv('lohn') && lohnFehlende.length > 0 && (
+      {!vorlage && modulAktiv('lohn') && lohnFehlende.length > 0 && (
         <LohnReminderPopup monat={lohnMonat} monatLabel={lohnMonatLabel} fehlende={lohnFehlende} />
       )}
 
@@ -261,7 +266,7 @@ export default async function AdminStartPage() {
       </div>
 
       {/* ── Erinnerungen ────────────────────────────────── */}
-      <DashboardReminders reminders={sichtbareReminders} ausgeblendet={ausgeblendet} />
+      {!vorlage && <DashboardReminders reminders={sichtbareReminders} ausgeblendet={ausgeblendet} />}
 
       {/* ── Korrektur-Meldungen (Übersicht, max. 5) ─────── */}
       <KorrekturMeldungen items={korrekturen} />

@@ -2,8 +2,23 @@
 
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { cookies } from 'next/headers'
+import { VORLAGE_AKTIV, VORLAGE_EMAIL, VORLAGE_PASSWORT, VORLAGE_COOKIE, VORLAGE_COOKIE_WERT } from '@/lib/demo/konfig'
 
 export async function signIn(formData: FormData): Promise<void> {
+  // Vorlage-Login: allgemeiner Zugang ohne Mitarbeiterbezug, zeigt
+  // ausschliesslich die Beispieldaten. Zurückschalten über VORLAGE_AKTIV
+  // in src/lib/demo/konfig.ts
+  const eingabeEmail = (formData.get('email') as string | null)?.trim().toLowerCase()
+  const eingabePasswort = formData.get('password') as string | null
+  if (VORLAGE_AKTIV && eingabeEmail === VORLAGE_EMAIL && eingabePasswort === VORLAGE_PASSWORT) {
+    const cookieStore = await cookies()
+    cookieStore.set(VORLAGE_COOKIE, VORLAGE_COOKIE_WERT, {
+      path: '/', maxAge: 60 * 60 * 12, httpOnly: false, sameSite: 'lax',
+    })
+    redirect('/admin')
+  }
+
   const supabase = await createClient()
 
   const { error } = await supabase.auth.signInWithPassword({

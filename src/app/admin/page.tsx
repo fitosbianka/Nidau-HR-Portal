@@ -1,5 +1,6 @@
 import { ohneGaesteErgebnis } from '@/lib/gaeste'
 import Link from 'next/link'
+import Image from 'next/image'
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import DashboardReminders, { UpcomingBirthdays, type Reminder, type UpcomingBirthday } from '@/components/admin/DashboardReminders'
 import KorrekturMeldungen from '@/components/admin/KorrekturMeldungen'
@@ -40,8 +41,8 @@ const TYP_BADGE: Record<string, string> = {
 
 function CardHeader({ title, href, linkLabel, badge }: { title: string; href: string; linkLabel: string; badge?: React.ReactNode }) {
   return (
-    <div className="px-6 py-4 border-b border-edge-soft flex items-center justify-between gap-3 flex-wrap">
-      <h2 className="text-sm font-semibold text-ink-2">{title}</h2>
+    <div className="px-5 py-2.5 border-b border-edge-soft flex items-center justify-between gap-3 flex-wrap">
+      <h2 className="text-[13px] font-semibold text-ink-2">{title}</h2>
       <div className="flex items-center gap-3">
         {badge}
         <Link href={href} className="text-xs font-semibold text-ink-4 hover:text-ink-2 hover:underline underline-offset-2">
@@ -253,15 +254,23 @@ export default async function AdminStartPage() {
   const vorlage = await istVorlageAnfrage()
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* ── Popup: fehlende Lohnabrechnungen (ab dem 23.) ── */}
       {!vorlage && modulAktiv('lohn') && lohnFehlende.length > 0 && (
         <LohnReminderPopup monat={lohnMonat} monatLabel={lohnMonatLabel} fehlende={lohnFehlende} />
       )}
 
-      {/* ── Page header ─────────────────────────────────── */}
-      <div>
-        <h1 className="page-title">Startseite</h1>
+      {/* ── Kopf: Logo und Praxisname zentriert ─────────── */}
+      <div className="flex flex-col items-center text-center pt-2">
+        <Image
+          src="/logo.png"
+          alt="Dentalpraxis Nidau"
+          width={168}
+          height={117}
+          className="w-[168px] h-auto"
+          priority
+        />
+        <h1 className="sr-only">Startseite</h1>
         <p className="page-subtitle">{todayDisplay}</p>
       </div>
 
@@ -271,7 +280,7 @@ export default async function AdminStartPage() {
       {/* ── Korrektur-Meldungen (Übersicht, max. 5) ─────── */}
       <KorrekturMeldungen items={korrekturen} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
         {/* ── Jetzt anwesend ─────────────────────────────── */}
 {modulAktiv('anwesend') && (
         <div className="card overflow-hidden">
@@ -321,17 +330,17 @@ export default async function AdminStartPage() {
         <div className="card overflow-hidden">
           <CardHeader title="Personal-Änderungen" href="/admin/personal" linkLabel="Alle ansehen" />
           {anstehend.length === 0 ? (
-            <p className="px-6 py-5 text-sm text-ink-4">Keine anstehenden Änderungen.</p>
+            <p className="px-5 py-3 text-[13px] text-ink-4">Keine anstehenden Änderungen.</p>
           ) : (
             <ul className="divide-y divide-edge-row">
               {anstehend.map(e => (
-                <li key={`${e.quelle}-${e.key}`} className="px-6 py-3 flex items-center gap-3">
+                <li key={`${e.quelle}-${e.key}`} className="px-5 py-2 flex items-center gap-3">
                   <span className="text-xs font-semibold text-ink-2 tnum w-[72px] flex-shrink-0">{fmtCH(e.datum)}</span>
                   <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold flex-shrink-0 ${TYP_BADGE[e.typ] ?? TYP_BADGE.Sonstiges}`}>
                     {e.typ === 'Ferien' ? 'Ferien extra' : e.typ}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-ink truncate">{e.emp}</p>
+                    <p className="text-[13px] font-medium text-ink truncate">{e.emp}</p>
                     {e.text && <p className="text-xs text-ink-4 truncate">{e.text}</p>}
                   </div>
                 </li>
@@ -344,25 +353,25 @@ export default async function AdminStartPage() {
         <div className="card overflow-hidden">
           <CardHeader title={`Arbeitszeit- und Ferienkonto ${konto.year}`} href="/admin/zeiterfassung/konto" linkLabel="Zum Konto" />
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-[13px]">
               <thead>
                 <tr className="text-[10px] font-semibold text-ink-4 uppercase tracking-wider border-b border-edge-soft">
-                  <th className="text-left px-6 py-2.5 font-semibold">Name</th>
-                  <th className="text-right px-3 py-2.5 font-semibold">Zeitkonto</th>
-                  <th className="text-right px-6 py-2.5 font-semibold">Restferien</th>
+                  <th className="text-left px-5 py-2 font-semibold">Name</th>
+                  <th className="text-right px-3 py-2 font-semibold">Zeitkonto</th>
+                  <th className="text-right px-5 py-2 font-semibold">Restferien</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-edge-row">
                 {kontoRows.map(r => (
                   <tr key={r.id}>
-                    <td className="px-6 py-2.5">
+                    <td className="px-5 py-1.5">
                       <p className="font-medium text-ink truncate">{r.name}</p>
                       <p className="text-[11px] text-ink-4">{r.pensumLabel}</p>
                     </td>
-                    <td className={`px-3 py-2.5 text-right tnum font-semibold ${r.saldoMin != null && r.saldoMin < 0 ? 'text-blush-ink' : 'text-ink-2'}`}>
+                    <td className={`px-3 py-1.5 text-right tnum font-semibold ${r.saldoMin != null && r.saldoMin < 0 ? 'text-blush-ink' : 'text-ink-2'}`}>
                       {fmtSaldo(r.saldoMin)}
                     </td>
-                    <td className="px-6 py-2.5 text-right tnum font-semibold text-ink-2">
+                    <td className="px-5 py-1.5 text-right tnum font-semibold text-ink-2">
                       {r.restFerien != null ? `${r.restFerien} Tage` : '–'}
                     </td>
                   </tr>
@@ -370,7 +379,7 @@ export default async function AdminStartPage() {
               </tbody>
             </table>
           </div>
-          <p className="px-6 py-3 border-t border-edge-soft text-[11px] text-ink-4">
+          <p className="px-5 py-2 border-t border-edge-soft text-[11px] text-ink-4">
             Letzter bekannter Stand pro Person — Details und Korrekturen auf der Konto-Seite.
           </p>
         </div>

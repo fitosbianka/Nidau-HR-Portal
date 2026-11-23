@@ -249,8 +249,8 @@ export default function KorrekturMeldungen({ items }: { items: ZeitKorrektur[] }
 
   return (
     <div className={`card overflow-hidden ${open.length > 0 ? 'border-steel-ink/20' : ''}`}>
-      <div className="px-6 py-4 border-b border-edge-soft flex items-center justify-between gap-3 flex-wrap">
-        <h2 className="text-sm font-semibold text-ink-2">Korrektur-Meldungen — Zeiterfassung</h2>
+      <div className="px-5 py-2.5 border-b border-edge-soft flex items-center justify-between gap-3 flex-wrap">
+        <h2 className="text-[13px] font-semibold text-ink-2">Korrektur-Meldungen — Zeiterfassung</h2>
         <div className="flex items-center gap-3">
           <Link href="/admin/zeiterfassung/korrekturen" className="text-xs font-semibold text-ink-4 hover:text-ink-2 hover:underline underline-offset-2">
             Alle Korrekturen ansehen →
@@ -271,14 +271,14 @@ export default function KorrekturMeldungen({ items }: { items: ZeitKorrektur[] }
         <p className="mx-6 mt-3 text-xs px-3 py-1.5 rounded-ctl bg-blush-bg text-blush-ink">⚠ {error}</p>
       )}
       {open.length === 0 && (
-        <p className="px-6 py-4 text-sm text-ink-4">Im Moment gibt es keine offenen Korrektur-Meldungen.</p>
+        <p className="px-5 py-3 text-[13px] text-ink-4">Im Moment gibt es keine offenen Korrektur-Meldungen.</p>
       )}
       <ul className="divide-y divide-edge-row">
         {open.slice(0, 5).map(k => (
-          <li key={k.key} className="px-6 py-3.5 flex items-center gap-4 flex-wrap">
-            <div className="avatar w-9 h-9 text-xs flex-shrink-0">{initials(k.name)}</div>
+          <li key={k.key} className="px-5 py-2.5 flex items-center gap-3 flex-wrap">
+            <div className="avatar w-7 h-7 text-[10px] flex-shrink-0">{initials(k.name)}</div>
             <div className="flex-1 min-w-[220px]">
-              <p className="text-sm font-semibold text-ink">{k.name}</p>
+              <p className="text-[13px] font-semibold text-ink">{k.name}</p>
               <p className="text-xs text-ink-3 mt-0.5">
                 <span className="font-semibold text-ink-2">Tag: <span className="tnum">{fmtDate(k.datum)}</span></span>
                 {' · '}Korrekte Zeit: <span className="font-semibold text-ink-2 tnum">{k.zeit}</span>
@@ -290,7 +290,7 @@ export default function KorrekturMeldungen({ items }: { items: ZeitKorrektur[] }
               <button
                 onClick={() => openZeiten(k)}
                 disabled={busyKey === k.key}
-                className="btn-secondary text-xs px-3 py-1.5"
+                className="btn-secondary text-xs px-2.5 py-1"
                 title="Stempelzeiten dieses Tages ansehen und anpassen, fehlende Zeiten ergänzen, Einträge hinzufügen und Tagesnotiz setzen"
               >
                 Zeiten
@@ -298,7 +298,7 @@ export default function KorrekturMeldungen({ items }: { items: ZeitKorrektur[] }
               <button
                 onClick={() => done(k.key)}
                 disabled={busyKey === k.key}
-                className="btn-secondary text-xs px-3 py-1.5"
+                className="btn-secondary text-xs px-2.5 py-1"
                 title="Als korrigiert markieren — die Meldung verschwindet hier und erscheint bei der Mitarbeiterin als korrigiert"
               >
                 {busyKey === k.key ? '…' : '✓ Korrigiert'}
@@ -318,7 +318,7 @@ export default function KorrekturMeldungen({ items }: { items: ZeitKorrektur[] }
         ))}
       </ul>
       {open.length > 5 && (
-        <div className="px-6 py-3 border-t border-edge-soft">
+        <div className="px-5 py-2 border-t border-edge-soft">
           <button
             onClick={() => setShowAll(true)}
             className="text-xs font-semibold text-mint-ink hover:underline underline-offset-2"
@@ -331,15 +331,15 @@ export default function KorrekturMeldungen({ items }: { items: ZeitKorrektur[] }
       {/* ── Last 5 corrected requests ── */}
       {erledigt.length > 0 && (
         <div className="border-t border-edge-soft">
-          <p className="px-6 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-ink-4">
+          <p className="px-5 pt-2 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-4">
             Zuletzt korrigiert
           </p>
           <ul className="divide-y divide-edge-row">
             {erledigt.map(k => (
-              <li key={k.key} className="px-6 py-2.5 flex items-center gap-3">
-                <span className="w-5 h-5 rounded-full bg-mint-bg text-mint-ink flex items-center justify-center text-[11px] flex-shrink-0">✓</span>
+              <li key={k.key} className="px-5 py-1.5 flex items-center gap-3">
+                <span className="w-4 h-4 rounded-full bg-mint-bg text-mint-ink flex items-center justify-center text-[10px] flex-shrink-0">✓</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] font-medium text-ink-2 truncate">
+                  <p className="text-[12.5px] font-medium text-ink-2 truncate">
                     {k.name} · Tag: <span className="tnum">{fmtDate(k.datum)}</span>
                     {k.zeit && <> · <span className="tnum">{k.zeit}</span></>}
                   </p>

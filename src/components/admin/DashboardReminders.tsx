@@ -42,7 +42,7 @@ export function UpcomingBirthdays({ items }: { items: UpcomingBirthday[] }) {
       <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-ink-4 mb-2.5">Nächste Geburtstage</p>
       <div className="card divide-y divide-edge-row overflow-hidden">
         {items.map(b => (
-          <div key={`${b.name}-${b.month}-${b.day}`} className="flex items-center gap-3 px-4 py-2.5">
+          <div key={`${b.name}-${b.month}-${b.day}`} className="flex items-center gap-3 px-4 py-1.5">
             <span className="text-sm leading-none">🎂</span>
             <span className="text-[13px] font-semibold text-ink flex-1 min-w-0 truncate">{b.name}</span>
             <span className="text-[12.5px] text-ink-3 tnum">{b.day}.{b.month}.</span>

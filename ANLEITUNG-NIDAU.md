@@ -48,9 +48,14 @@ dann Vercel, dann die Adressen verbinden.
    Die älteren Schlüssel `anon` und `service_role` unter «View legacy API
    keys» (beginnen mit `eyJ`) gehen ebenfalls, aber nur bis Anfang 2027.
    Das Portal nimmt beide Arten.
-7. Kontrolle: «Storage», «Buckets». Dort muss `employee-documents` stehen,
-   privat. Fehlt er, «New bucket», Name `employee-documents`, «Public
-   bucket» aus.
+7. Kontrolle: «Storage», «Buckets». Dort müssen `employee-documents` und
+   `rechnungen` stehen, beide privat. Fehlt einer, «New bucket», Name
+   eintragen, «Public bucket» aus.
+8. Nur für eine Installation, die schon vor dem 24.11.2026 eingerichtet
+   war: «SQL Editor», «New query», Inhalt von `supabase/rechnungen.sql`
+   einfügen, «Run». Das legt die Tabelle und den Dateispeicher für die
+   Seite «Rechnungen» an. Bei einer neuen Installation ist das schon in
+   `schema-nidau.sql` enthalten.
 
 ## Teil C, Vercel (10 Minuten)
 
@@ -170,6 +175,10 @@ dann Vercel, dann die Adressen verbinden.
 - Das Arbeitszeitkonto startet ohne Altdaten und rechnet alles live.
 - Ferienanspruch: 5 Wochen für alle, Abweichungen pro Person passt du im
   Planungsstand an.
+- Seite «Rechnungen» (Menü Verwaltung, nur Admins): gescannte Rechnungen
+  hochladen (jede Datei), mit Zahlungsdatum abhaken, Ordner pro
+  Zahlungsmonat, Auswertung der Zahlungen pro Woche und Monat. Im Vorlage
+  Login mit Beispielrechnungen.
 
 ## Kosten und Konten
 

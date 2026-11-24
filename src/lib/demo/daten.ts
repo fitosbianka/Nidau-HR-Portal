@@ -186,7 +186,7 @@ function erzeugeBestand(heute: string): Datenbestand {
   const bestand: Datenbestand = {
     profiles: [], work_schedule: [], attendance_events: [],
     zeiterfassung_comments: [], documents: [], salary_history: [],
-    schedule_publications: [], schedule_review_days: [],
+    schedule_publications: [], schedule_review_days: [], rechnungen: [],
   }
   const kommentar = (name: string, datum: string, inhalt: unknown) => {
     bestand.zeiterfassung_comments.push({
@@ -404,8 +404,57 @@ function erzeugeBestand(heute: string): Datenbestand {
     erledigt: false, by: VORLAGE_USER_NAME,
   })
 
+  // ── Rechnungen (Admin Seite «Rechnungen») ──
+  // Frei erfundene Lieferanten und Beträge, Zahlungen über die letzten
+  // Monate relativ zu heute, drei offene Rechnungen. Keine echten Dateien:
+  // die Route zeigt dafür eine Beispiel PDF mit diesen Angaben.
+  RECHNUNGEN_BEISPIELE.forEach((b, i) => {
+    const bezahlt = b.vorTagen == null ? null : tagPlus(heute, -b.vorTagen)
+    const rechnungsdatum = tagPlus(bezahlt ?? heute, -(12 + (i * 7) % 16))
+    bestand.rechnungen.push({
+      id: `vr-${i + 1}`, bezeichnung: b.name, betrag: b.betrag, rechnungsdatum, bezahlt_am: bezahlt,
+      datei_pfad: `vorlage/rechnung-${i + 1}.pdf`, datei_name: `${b.name.replace(/[^A-Za-z0-9]+/g, '_')}_${rechnungsdatum}.pdf`,
+      datei_typ: 'application/pdf', datei_groesse: 180_000 + (i * 37_000) % 420_000, notiz: b.notiz ?? null,
+      hochgeladen_von: VORLAGE_USER_ID, created_at: zurichZuIso(rechnungsdatum, '09:15'), updated_at: zurichZuIso(bezahlt ?? rechnungsdatum, '09:20'),
+    })
+  })
+
   return bestand
 }
+
+/** Beispielrechnungen der Vorlage: Lieferant, Betrag, Zahlung vor x Tagen
+ *  (null = offen). Alles erfunden. */
+const RECHNUNGEN_BEISPIELE: Array<{ name: string; betrag: number; vorTagen: number | null; notiz?: string }> = [
+  { name: 'Dental Depot Muster AG', betrag: 1842.35, vorTagen: 3, notiz: 'Verbrauchsmaterial November' },
+  { name: 'Zahntechnik Beispiel GmbH', betrag: 3260.0, vorTagen: 5 },
+  { name: 'Stadtwerke Energie', betrag: 412.8, vorTagen: 9, notiz: 'Strom und Wasser' },
+  { name: 'Reinigung Blitzblank', betrag: 690.0, vorTagen: 12 },
+  { name: 'Miete Praxisräume', betrag: 5200.0, vorTagen: 23, notiz: 'Monatsmiete' },
+  { name: 'Praxissoftware Lizenz', betrag: 289.0, vorTagen: 26 },
+  { name: 'Dental Depot Muster AG', betrag: 2117.6, vorTagen: 31, notiz: 'Verbrauchsmaterial Oktober' },
+  { name: 'Hygieneartikel Online', betrag: 158.45, vorTagen: 34 },
+  { name: 'Zahntechnik Beispiel GmbH', betrag: 2875.5, vorTagen: 38 },
+  { name: 'Telefon und Internet', betrag: 134.9, vorTagen: 41 },
+  { name: 'Miete Praxisräume', betrag: 5200.0, vorTagen: 53, notiz: 'Monatsmiete' },
+  { name: 'Wartung Behandlungseinheit', betrag: 980.0, vorTagen: 57, notiz: 'Jahresservice Raum 2' },
+  { name: 'Dental Depot Muster AG', betrag: 1965.2, vorTagen: 62, notiz: 'Verbrauchsmaterial September' },
+  { name: 'Berufshaftpflicht Versicherung', betrag: 1420.0, vorTagen: 66, notiz: 'Prämie 2. Halbjahr' },
+  { name: 'Reinigung Blitzblank', betrag: 690.0, vorTagen: 71 },
+  { name: 'Zahntechnik Beispiel GmbH', betrag: 3390.75, vorTagen: 75 },
+  { name: 'Miete Praxisräume', betrag: 5200.0, vorTagen: 84, notiz: 'Monatsmiete' },
+  { name: 'Stadtwerke Energie', betrag: 388.6, vorTagen: 92 },
+  { name: 'Röntgen Wartung', betrag: 760.0, vorTagen: 99 },
+  { name: 'Dental Depot Muster AG', betrag: 2048.9, vorTagen: 104, notiz: 'Verbrauchsmaterial August' },
+  { name: 'Miete Praxisräume', betrag: 5200.0, vorTagen: 115, notiz: 'Monatsmiete' },
+  { name: 'Zahntechnik Beispiel GmbH', betrag: 2610.0, vorTagen: 121 },
+  { name: 'Reinigung Blitzblank', betrag: 690.0, vorTagen: 130 },
+  { name: 'Praxissoftware Lizenz', betrag: 289.0, vorTagen: 134 },
+  { name: 'Miete Praxisräume', betrag: 5200.0, vorTagen: 145, notiz: 'Monatsmiete' },
+  { name: 'Dental Depot Muster AG', betrag: 1733.15, vorTagen: 150, notiz: 'Verbrauchsmaterial Juli' },
+  { name: 'Zahntechnik Beispiel GmbH', betrag: 1480.0, vorTagen: null, notiz: 'fällig Ende Monat' },
+  { name: 'Stadtwerke Energie', betrag: 401.25, vorTagen: null },
+  { name: 'Hygieneartikel Online', betrag: 212.3, vorTagen: null },
+]
 
 // ── Prozessweiter, veränderbarer Bestand ─────────────────────────────────
 

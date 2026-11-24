@@ -94,6 +94,11 @@ const TimerIcon = icon(<>
   <circle cx="12" cy="14" r="8" />
 </>)
 
+const ReceiptIcon = icon(<>
+  <path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z" />
+  <path d="M8 8h8" /><path d="M8 12h8" /><path d="M8 16h5" />
+</>)
+
 const PackageIcon = icon(<>
   <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
   <path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" />
@@ -194,6 +199,7 @@ const adminNavSections: NavSection[] = [
     items: [
       { href: '/admin/zeiterfassung/ferien', label: 'Ferienplanung', icon: SunIcon },
       { href: '/admin/bestellungen', label: 'Bestellungen', icon: PackageIcon },
+      { href: '/admin/rechnungen', label: 'Rechnungen', icon: ReceiptIcon },
       { href: '/admin/lohn', label: 'Lohnabrechnungen', icon: BanknoteIcon },
       { href: '/admin/arbeitsplan/standards', label: 'Mitarbeiter-Standards', icon: UsersIcon },
       { href: '/admin/personal', label: 'Personal-Änderungen', icon: UserClockIcon },

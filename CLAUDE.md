@@ -82,6 +82,22 @@ eigenes Hosting, keine gemeinsamen Daten mit einer anderen Praxis.
   in Tagen. Praxisregel 5 Wochen für alle (`src/lib/ferien-anspruch.ts`,
   keine Namensliste), Admins passen Wochen und Korrektur pro Person im
   Planungsstand an (`anspruchAnpassen`, Zeile `__ferien_anspruch__<id>`).
+- **Rechnungen (Admin Seite, seit 24.11.2026):** gescannte Rechnungen als
+  Datei hochladen (alle Dateitypen, bis 50 MB) mit Bezeichnung, Betrag,
+  Rechnungsdatum und Notiz; offene Rechnungen werden mit dem Zahlungsdatum
+  abgehakt (höchstens heute) und liegen dann im Ordner ihres Zahlungsmonats,
+  dort nach Zahlungstag sortiert. Auswertung der Zahlungen pro
+  Kalenderwoche (ISO) und pro Monat als Säulen mit Zeitraumwahl, Hinweis
+  beim Zeigen, Klick auf eine Säule zeigt die Rechnungen, dazu eine
+  Tabellenansicht. Tabelle `public.rechnungen` und privater Bucket
+  `rechnungen` (`supabase/rechnungen.sql`, auch in `schema-nidau.sql`),
+  Lesen nur Rolle admin (Admin, HR & Finanzen), Schreiben über die Server
+  Actions (`src/actions/rechnungen.ts`); Logik in `src/lib/rechnungen.ts`,
+  Datei anzeigen über `/api/admin/rechnungen/<id>`. Upload direkt vom
+  Browser in den Speicher (signierte Adresse), im Vorlage Modus über die
+  Server Action in den Speicher der Vorlage; die Beispielrechnungen der
+  Vorlage (`RECHNUNGEN_BEISPIELE` in `src/lib/demo/daten.ts`) haben keine
+  Datei, die Route liefert dafür eine Beispiel PDF.
 - **Samstage:** pro Rolle nur so viele Selbstanmeldungen, wie der Bedarf
   des Samstags vorgibt (Standard je 1). Ist die Rolle besetzt, sieht die
   Person «Besetzt» statt «Ich kann», bereits Angemeldete bleiben, Admins

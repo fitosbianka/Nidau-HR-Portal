@@ -99,6 +99,7 @@ const STANDARD_KONFLIKT: Record<string, string[]> = {
   attendance_events: ['timemoto_event_id'],
   schedule_publications: ['year', 'month'],
   schedule_review_days: ['schedule_date'],
+  rechnungen: ['id'],
 }
 
 let laufendeId = 0
@@ -307,19 +308,45 @@ function gesperrtAntwort() {
   return { data: null as any, error: { message: GESPERRT } }
 }
 
+/** Dateispeicher der Vorlage: Dateien, die in der Präsentation hochgeladen
+ *  werden, liegen bis zum nächsten Neustart im Speicher (pro Bucket und
+ *  Pfad). Signierte Adressen gibt es nicht, der Upload läuft über die
+ *  Server Action. */
+const G = globalThis as typeof globalThis & { __vorlageDateien?: Map<string, { bytes: Uint8Array; typ: string }> }
+function vorlageDateien() {
+  if (!G.__vorlageDateien) G.__vorlageDateien = new Map()
+  return G.__vorlageDateien
+}
+async function alsBytes(inhalt: any): Promise<Uint8Array> {
+  if (inhalt instanceof Uint8Array) return inhalt
+  if (inhalt instanceof ArrayBuffer) return new Uint8Array(inhalt)
+  if (inhalt && typeof inhalt.arrayBuffer === 'function') return new Uint8Array(await inhalt.arrayBuffer())
+  if (typeof inhalt === 'string') return new TextEncoder().encode(inhalt)
+  return new Uint8Array()
+}
+
 function vorlageStorage() {
-  const eimer = {
-    upload: async () => gesperrtAntwort(),
+  const from = (bucket: string) => ({
+    upload: async (pfad: string, inhalt: any, optionen?: { contentType?: string; upsert?: boolean }) => {
+      const schluessel = `${bucket}/${pfad}`
+      if (vorlageDateien().has(schluessel) && !optionen?.upsert) return { data: null as any, error: { message: 'Datei besteht schon (Vorlage)' } }
+      vorlageDateien().set(schluessel, { bytes: await alsBytes(inhalt), typ: optionen?.contentType ?? (inhalt?.type || 'application/octet-stream') })
+      return { data: { path: pfad }, error: null }
+    },
     uploadToSignedUrl: async () => gesperrtAntwort(),
-    download: async () => gesperrtAntwort(),
-    remove: async () => ({ data: [] as any[], error: null }),
+    download: async (pfad: string) => {
+      const d = vorlageDateien().get(`${bucket}/${pfad}`)
+      if (!d) return { data: null as any, error: { message: 'Keine Datei in der Vorlage' } }
+      return { data: new Blob([d.bytes as BlobPart], { type: d.typ }), error: null }
+    },
+    remove: async (pfade: string[]) => { for (const p of pfade) vorlageDateien().delete(`${bucket}/${p}`); return { data: [] as any[], error: null } },
     list: async () => ({ data: [] as any[], error: null }),
     createSignedUploadUrl: async () => gesperrtAntwort(),
     createSignedUrl: async () => gesperrtAntwort(),
     createSignedUrls: async () => ({ data: [] as any[], error: null }),
     getPublicUrl: () => ({ data: { publicUrl: '' } }),
-  }
-  return { from: (_bucket: string) => eimer }
+  })
+  return { from }
 }
 
 function vorlageAuth(abmelden?: () => void) {

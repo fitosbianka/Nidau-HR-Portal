@@ -5,8 +5,9 @@
 //   kontrolle    «Kontrolle Vormonat» samt Kontroll-Regeln
 //   anwesend     «Jetzt anwesend» (braucht den TimeMoto Webhook)
 //   lohn         Lohnabrechnungen
+//   rechnungen   Admin Seite «Rechnungen» (gescannte Rechnungen, Zahlungen)
 
-export type Modul = 'hrDokumente' | 'kontrolle' | 'anwesend' | 'lohn'
+export type Modul = 'hrDokumente' | 'kontrolle' | 'anwesend' | 'lohn' | 'rechnungen'
 
 export const MODULE_AUS: ReadonlySet<Modul> = new Set<Modul>(['hrDokumente', 'kontrolle', 'anwesend', 'lohn'])
 
@@ -18,6 +19,7 @@ const MODUL_PFADE: Record<Modul, string[]> = {
   kontrolle: ['/admin/zeiterfassung/kontrolle', '/admin/zeiterfassung/korrekturen/regeln'],
   anwesend: ['/admin/zeiterfassung'],
   lohn: ['/admin/lohn'],
+  rechnungen: ['/admin/rechnungen'],
 }
 
 export const pfadGesperrt = (href: string) => Array.from(MODULE_AUS).some(m => MODUL_PFADE[m].includes(href))

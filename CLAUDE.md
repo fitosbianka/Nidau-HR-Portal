@@ -98,6 +98,39 @@ eigenes Hosting, keine gemeinsamen Daten mit einer anderen Praxis.
   Server Action in den Speicher der Vorlage; die Beispielrechnungen der
   Vorlage (`RECHNUNGEN_BEISPIELE` in `src/lib/demo/daten.ts`) haben keine
   Datei, die Route liefert dafür eine Beispiel PDF.
+- **Onboarding (Recruiting, seit 03.12.2026):** Abschnitt «Onboarding» in der
+  Sidebar (nur Admins, Modul `onboarding` in `src/config/module.ts`), Seiten
+  `/admin/onboarding` (Stand, nächste Besprechungen, wer im Onboarding ist),
+  `/admin/onboarding/pool` («Mitarbeiter Pool») und
+  `/admin/onboarding/prozess` («Onboarding Prozess»). Tabelle
+  `public.kandidaten` (`supabase/onboarding.sql`, auch in `schema-nidau.sql`;
+  bis zum Ausführen zeigen die Seiten `TABELLE_FEHLT_TEXT`), Lesen nur Rolle
+  admin, Schreiben über `src/actions/onboarding.ts`. Logik in
+  `src/lib/onboarding.ts`: Status `kontaktiert`, `gespraech`
+  (Vorstellungsgespräch vereinbart), `zusage` (im Onboarding),
+  `nicht_geeignet` (Ordner «Nicht geeignet», eingeklappt, nur Admins,
+  `darfNichtGeeigneteSehen`); Positionen = Funktionen ohne Verwaltung
+  (`KANDIDAT_POSITIONEN`, sonst «Weitere»); Alter live aus dem Geburtsdatum;
+  Besprechung als Datum und Zeit. Personalblatt (`PERSONALBLATT_FELDER`:
+  Name, Vorname, Adresse, PLZ Ort, AHV Nummer, Geburtsdatum, Nationalität,
+  Heimatort, Aufenthaltsbewilligung, IBAN und Bank, Handynummer, E-Mail,
+  Zivilstand, Datum Hochzeit / Scheidung, Anzahl Kinder, Kinderzulagen
+  Ja / Nein) als ausfüllbares PDF mit Formularfeldern und dem Logo der Praxis
+  (`src/lib/onboarding-pdf.ts`, Praxisangaben aus `PRAXIS` in
+  `onboarding-praxis.ts`, Route `/api/admin/onboarding/personalblatt?kandidat=`,
+  Kandidaten ID als Feld `referenz`). Rücklauf über
+  `/api/admin/onboarding/import` (POST PDF): `lesePersonalblatt` liest die
+  Felder (nur digital ausgefüllte PDFs, keine Scans), Ablage als JSON beim
+  Kandidaten und Datei unter `employee-documents/_onboarding/<id>/`;
+  `mitarbeiterAnlegen` legt daraus das Profil an (Name, E-Mail, Geburtsdatum,
+  Adresse, Telefon, AHV Nummer, Zivilstand, Anzahl Kinder über
+  `profilAusPersonalblatt`, dazu Funktion, Pensum, Eintritt; Konto nach
+  Nidau Regel: Startpasswort ohne Einladungsmail oder Profil ohne Login),
+  legt das PDF als Dokument «Personalblatt (Onboarding)» in die Akte und
+  verknüpft `mitarbeiter_id`. Die Personalakte zeigt den Abschnitt
+  «Personalblatt (Onboarding)» (`PersonalblattSection`). Vorlage Modus:
+  Beispielkandidatinnen `KANDIDATEN_BEISPIELE` in `src/lib/demo/daten.ts`,
+  Anlegen erzeugt dort ein Profil ohne Login Konto.
 - **Samstage:** pro Rolle nur so viele Selbstanmeldungen, wie der Bedarf
   des Samstags vorgibt (Standard je 1). Ist die Rolle besetzt, sieht die
   Person «Besetzt» statt «Ich kann», bereits Angemeldete bleiben, Admins

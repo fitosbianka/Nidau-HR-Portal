@@ -17,6 +17,8 @@ import { anteilAuswirkung, anteilRegelFuer } from '@/lib/ferien-anteil'
 import { zurichToday } from '@/lib/salary-sync'
 import { bvgAbgleich, ladeBvgStand } from '@/lib/lohn-bvg'
 import { formatDateTime, formatDate } from '@/lib/utils'
+import PersonalblattSection from '@/components/admin/PersonalblattSection'
+import { ladePersonalblattFuerMitarbeiter } from '@/lib/onboarding-data'
 import { hatPortalKonto, OHNE_KONTO_TEXT } from '@/lib/konto-status'
 import type { Profile, SalaryHistory } from '@/lib/supabase/types'
 
@@ -80,6 +82,8 @@ export default async function AdminDossierPage({
   const { data: fRows } = anteilAb
     ? await adminClient.from('work_schedule').select('schedule_date, entry').eq('employee_id', emp.id).gte('schedule_date', anteilAb).or('entry.eq.F,entry.like.F:*').order('schedule_date')
     : { data: [] as Array<{ schedule_date: string; entry: string }> }
+  // Personalblatt aus dem Onboarding (nur bei Personen, die über den Prozess angelegt wurden)
+  const personalblatt = await ladePersonalblattFuerMitarbeiter(adminClient, emp.id).catch(() => null)
   const auswirkung = anteilAuswirkung((fRows ?? []) as Array<{ schedule_date: string; entry: string }>, anteilRegel)
 
   return (
@@ -170,6 +174,7 @@ export default async function AdminDossierPage({
         isSelf={emp.id === user?.id}
       />
       <AccountingSection employee={emp} />
+      {personalblatt?.personalblatt && <PersonalblattSection daten={personalblatt.personalblatt} importiertAm={personalblatt.personalblatt_am} position={personalblatt.position} />}
       {!extern && <HrSection employee={emp} salaryHistory={salaryHistory} bvg={bvg} />}
       {!extern && (
         <FerienAnteilSection employeeId={emp.id} vorname={(emp.full_name ?? '').split(' ')[0] || 'diese Person'} pensum={(emp as { pensum?: number | null }).pensum ?? null}

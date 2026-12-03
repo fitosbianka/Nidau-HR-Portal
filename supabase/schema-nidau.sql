@@ -449,3 +449,43 @@ drop policy if exists "Admins can delete rechnungen" on storage.objects;
 create policy "Admins can delete rechnungen"
   on storage.objects for delete
   using (bucket_id = 'rechnungen' and public.is_admin());
+
+
+-- ============================================================
+-- 10. ONBOARDING, KANDIDATEN (siehe auch supabase/onboarding.sql)
+-- ============================================================
+
+create table if not exists public.kandidaten (
+  id                       uuid primary key default gen_random_uuid(),
+  vorname                  text not null,
+  nachname                 text not null,
+  geburtsdatum             date,
+  position                 text not null,
+  erfahrung                text,
+  email                    text,
+  telefon                  text,
+  adresse                  text,
+  besprechung_datum        date,
+  besprechung_zeit         text,
+  kommentar                text,
+  status                   text not null default 'kontaktiert'
+                           check (status in ('kontaktiert', 'gespraech', 'nicht_geeignet', 'zusage')),
+  personalblatt            jsonb,
+  personalblatt_pfad       text,
+  personalblatt_am         timestamptz,
+  personalblatt_erzeugt_am timestamptz,
+  mitarbeiter_id           uuid references public.profiles(id) on delete set null,
+  erstellt_von             uuid,
+  created_at               timestamptz not null default now(),
+  updated_at               timestamptz not null default now()
+);
+
+create index if not exists kandidaten_status_idx on public.kandidaten (status);
+create index if not exists kandidaten_mitarbeiter_idx on public.kandidaten (mitarbeiter_id);
+
+alter table public.kandidaten enable row level security;
+
+-- Lesen nur Admins (Rolle admin: Admin und HR & Finanzen); geschrieben wird
+-- ausschliesslich über die Server Actions mit dem Service Schlüssel.
+drop policy if exists "kandidaten_select_admin" on public.kandidaten;
+create policy "kandidaten_select_admin" on public.kandidaten for select using (public.is_admin());

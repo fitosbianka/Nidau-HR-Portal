@@ -186,7 +186,7 @@ function erzeugeBestand(heute: string): Datenbestand {
   const bestand: Datenbestand = {
     profiles: [], work_schedule: [], attendance_events: [],
     zeiterfassung_comments: [], documents: [], salary_history: [],
-    schedule_publications: [], schedule_review_days: [], rechnungen: [],
+    schedule_publications: [], schedule_review_days: [], rechnungen: [], kandidaten: [],
   }
   const kommentar = (name: string, datum: string, inhalt: unknown) => {
     bestand.zeiterfassung_comments.push({
@@ -419,7 +419,60 @@ function erzeugeBestand(heute: string): Datenbestand {
     })
   })
 
+  // ── Onboarding (Mitarbeiter Pool und Onboarding Prozess) ──
+  // Frei erfundene Kandidatinnen, Besprechungen relativ zu heute; eine
+  // Zusage mit bereits importiertem Personalblatt, damit alle drei
+  // Schritte des Prozesses sichtbar sind.
+  KANDIDATEN_BEISPIELE.forEach((b, i) => {
+    const erstellt = tagPlus(heute, -(20 + i * 3))
+    bestand.kandidaten.push({
+      id: `vk-${i + 1}`, vorname: b.vorname, nachname: b.nachname, geburtsdatum: b.geburtsdatum, position: b.position,
+      erfahrung: b.erfahrung, email: emailKandidat(b.vorname, b.nachname), telefon: b.telefon, adresse: b.adresse,
+      besprechung_datum: b.besprechungInTagen == null ? null : tagPlus(heute, b.besprechungInTagen), besprechung_zeit: b.besprechungZeit ?? null,
+      kommentar: b.kommentar, status: b.status,
+      personalblatt: b.personalblatt ? beispielPersonalblatt(b) : null,
+      personalblatt_pfad: null,
+      personalblatt_am: b.personalblatt ? zurichZuIso(tagPlus(heute, -2), '10:40') : null,
+      personalblatt_erzeugt_am: b.personalblatt || b.status === 'zusage' ? zurichZuIso(tagPlus(heute, -6), '15:10') : null,
+      mitarbeiter_id: null, erstellt_von: VORLAGE_USER_ID,
+      created_at: zurichZuIso(erstellt, '09:30'), updated_at: zurichZuIso(erstellt, '09:30'),
+    })
+  })
+
   return bestand
+}
+
+type KandidatBeispiel = {
+  vorname: string; nachname: string; geburtsdatum: string; position: string; erfahrung: string; telefon: string; adresse: string
+  besprechungInTagen: number | null; besprechungZeit?: string; kommentar: string | null
+  status: 'kontaktiert' | 'gespraech' | 'nicht_geeignet' | 'zusage'; personalblatt?: boolean
+}
+
+/** Beispielkandidatinnen der Vorlage, alles erfunden. */
+const KANDIDATEN_BEISPIELE: KandidatBeispiel[] = [
+  { vorname: 'Lea', nachname: 'Brunner', geburtsdatum: '1996-05-02', position: 'DA', erfahrung: 'DA EFZ, 6 Jahre in einer Gruppenpraxis in Biel', telefon: '079 100 20 30', adresse: 'Seestrasse 12, 2560 Nidau', besprechungInTagen: 2, besprechungZeit: '14:00', kommentar: 'Sehr freundlich am Telefon, kann ab März beginnen.', status: 'gespraech' },
+  { vorname: 'Mara', nachname: 'Keller', geburtsdatum: '2001-11-18', position: 'DA', erfahrung: 'DA EFZ seit 2022, Prophylaxe Assistenz', telefon: '078 200 30 40', adresse: 'Bahnhofstrasse 5, 2502 Biel', besprechungInTagen: null, kommentar: 'Bewerbung per E-Mail erhalten, Rückruf offen.', status: 'kontaktiert' },
+  { vorname: 'Jonas', nachname: 'Wyss', geburtsdatum: '1990-02-27', position: 'DH', erfahrung: 'Dipl. Dentalhygieniker HF, 9 Jahre Erfahrung', telefon: '076 300 40 50', adresse: 'Mattenweg 8, 3250 Lyss', besprechungInTagen: 6, besprechungZeit: '09:30', kommentar: 'Sucht 60 bis 80 Prozent, Mittwoch frei.', status: 'gespraech' },
+  { vorname: 'Selina', nachname: 'Roth', geburtsdatum: '2008-08-09', position: 'Lernende', erfahrung: 'Schnupperlehre bei uns im Oktober, sehr motiviert', telefon: '077 400 50 60', adresse: 'Alpenstrasse 21, 2560 Nidau', besprechungInTagen: -4, besprechungZeit: '16:00', kommentar: 'Lehrbeginn August, Eltern waren beim Gespräch dabei.', status: 'zusage', personalblatt: true },
+  { vorname: 'Petra', nachname: 'Gerber', geburtsdatum: '1985-07-30', position: 'ZAZ', erfahrung: 'Zahnärztin seit 2012, zuletzt Kieferorthopädie', telefon: '079 500 60 70', adresse: 'Rosenweg 3, 3270 Aarberg', besprechungInTagen: -10, besprechungZeit: '11:00', kommentar: 'Lohnvorstellung weit über Budget, kein zweites Gespräch.', status: 'nicht_geeignet' },
+  { vorname: 'Noemi', nachname: 'Frei', geburtsdatum: '1999-01-12', position: 'DA', erfahrung: 'DA EFZ, 2 Jahre, danach Auslandaufenthalt', telefon: '078 600 70 80', adresse: 'Industriestrasse 44, 2503 Biel', besprechungInTagen: -12, besprechungZeit: '15:30', kommentar: 'Gespräch gut, Zusage für 80 Prozent ab Februar.', status: 'zusage' },
+]
+
+function emailKandidat(vorname: string, nachname: string): string {
+  const t = (s: string) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/[^a-z]/g, '')
+  return `${t(vorname)}.${t(nachname)}@example.ch`
+}
+
+/** Ausgefülltes Personalblatt einer Beispielkandidatin (alle Felder erfunden). */
+function beispielPersonalblatt(b: KandidatBeispiel): Record<string, string> {
+  const [strasse, plzOrt] = b.adresse.split(', ')
+  return {
+    name: b.nachname, vorname: b.vorname, adresse: strasse, plz_ort: plzOrt ?? '', ahv_nummer: '756.1234.5678.97',
+    geburtsdatum: `${b.geburtsdatum.slice(8, 10)}.${b.geburtsdatum.slice(5, 7)}.${b.geburtsdatum.slice(0, 4)}`,
+    nationalitaet: 'Schweiz', heimatort: 'Nidau BE', aufenthaltsbewilligung: 'keine', iban_bank: 'CH93 0076 2011 6238 5295 7, Beispielbank',
+    handynummer: b.telefon, email: emailKandidat(b.vorname, b.nachname), zivilstand: 'Ledig', datum_hochzeit_scheidung: '',
+    anzahl_kinder: '0', kinderzulagen: 'Nein',
+  }
 }
 
 /** Beispielrechnungen der Vorlage: Lieferant, Betrag, Zahlung vor x Tagen

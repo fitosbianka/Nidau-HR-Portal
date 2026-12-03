@@ -100,6 +100,7 @@ const STANDARD_KONFLIKT: Record<string, string[]> = {
   schedule_publications: ['year', 'month'],
   schedule_review_days: ['schedule_date'],
   rechnungen: ['id'],
+  kandidaten: ['id'],
 }
 
 let laufendeId = 0

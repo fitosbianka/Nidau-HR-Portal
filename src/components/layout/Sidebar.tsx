@@ -164,6 +164,12 @@ const UploadIcon = icon(<>
   <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" />
 </>)
 
+const UserPlusIcon = icon(<>
+  <circle cx="10" cy="8" r="3.5" />
+  <path d="M3.5 20a6.5 6.5 0 0 1 13 0" />
+  <path d="M19 8v6M16 11h6" />
+</>)
+
 const UserClockIcon = icon(<>
   <circle cx="9" cy="8" r="3.5" />
   <path d="M3.5 20a5.5 5.5 0 0 1 8.2-4.8" />
@@ -203,6 +209,14 @@ const adminNavSections: NavSection[] = [
       { href: '/admin/lohn', label: 'Lohnabrechnungen', icon: BanknoteIcon },
       { href: '/admin/arbeitsplan/standards', label: 'Mitarbeiter-Standards', icon: UsersIcon },
       { href: '/admin/personal', label: 'Personal-Änderungen', icon: UserClockIcon },
+    ],
+  },
+  {
+    label: 'Onboarding',
+    items: [
+      { href: '/admin/onboarding', label: 'Onboarding', icon: UserPlusIcon, exact: true },
+      { href: '/admin/onboarding/pool', label: 'Mitarbeiter Pool', icon: UsersIcon, sub: 1 },
+      { href: '/admin/onboarding/prozess', label: 'Onboarding Prozess', icon: CheckCircleIcon, sub: 1 },
     ],
   },
   {

@@ -11,7 +11,8 @@ export async function signIn(formData: FormData): Promise<void> {
   // in src/lib/demo/konfig.ts
   const eingabeEmail = (formData.get('email') as string | null)?.trim().toLowerCase()
   const eingabePasswort = formData.get('password') as string | null
-  if (VORLAGE_AKTIV && eingabeEmail === VORLAGE_EMAIL && eingabePasswort === VORLAGE_PASSWORT) {
+  // Leerzeichen am Rand (Handy Tastatur) stören das Vorlage Login nicht
+  if (VORLAGE_AKTIV && eingabeEmail === VORLAGE_EMAIL && eingabePasswort?.trim() === VORLAGE_PASSWORT) {
     const cookieStore = await cookies()
     cookieStore.set(VORLAGE_COOKIE, VORLAGE_COOKIE_WERT, {
       path: '/', maxAge: 60 * 60 * 12, httpOnly: false, sameSite: 'lax',

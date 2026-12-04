@@ -15,7 +15,10 @@ export const VORLAGE_AKTIV = true
  *  Beispieldaten und öffnet nie echte Daten — die Datenweiche ersetzt
  *  beide Supabase-Clients vollständig). */
 export const VORLAGE_EMAIL = 'nidau@dentalpraxis.ch'
-export const VORLAGE_PASSWORT = 'Nidau1234'
+/** Neu gesetzt am 04.12.2026 (Bianka kam mit dem alten nicht mehr hinein);
+ *  «Passwort vergessen» gibt es für dieses Login nicht, es hat kein Konto
+ *  in Supabase. Ändern heisst: hier den Wert anpassen und neu deployen. */
+export const VORLAGE_PASSWORT = 'Nidau2026'
 
 export const VORLAGE_COOKIE = 'portal_vorlage'
 export const VORLAGE_COOKIE_WERT = 'nidau-2026'

@@ -162,6 +162,18 @@ dann Vercel, dann die Adressen verbinden.
 8. «Bestellungen»: die Bestellverantwortliche steht in
    `src/config/praxis.ts` und bekommt die Erinnerungen beim Anmelden.
 
+## Vorlage Login (Präsentation mit Beispieldaten)
+
+- Adresse des Portals aufrufen, anmelden mit `nidau@dentalpraxis.ch` und
+  dem Passwort `Nidau2026` (Stand 04.12.2026). Dieses Login hat kein Konto
+  in Supabase, darum gibt es dafür kein «Passwort vergessen» und keine
+  Mail; es zeigt ausschliesslich erfundene Beispieldaten und berührt die
+  echte Datenbank nie. Es funktioniert auch, wenn das Supabase Projekt
+  pausiert ist.
+- Passwort ändern: in `src/lib/demo/konfig.ts` den Wert
+  `VORLAGE_PASSWORT` anpassen, auf `main` pushen, Vercel baut neu.
+- Vorlage ganz abschalten: dort `VORLAGE_AKTIV` auf `false` setzen.
+
 ## Teil F, was im Prototyp anders ist
 
 - Abgeschaltet, Code bleibt: Kontrolle Vormonat mit Kontroll-Regeln,

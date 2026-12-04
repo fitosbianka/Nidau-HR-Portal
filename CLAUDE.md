@@ -157,4 +157,8 @@ eigenes Hosting, keine gemeinsamen Daten mit einer anderen Praxis.
   Externen, keine Personen mit Verfügbarkeitsliste.
 - TimeMoto ist noch nicht verbunden; der Webhook unter
   `/api/timemoto/webhook` ist bereit, bis dahin der Import.
+- Vorlage Login (Beispieldaten, kein Supabase Konto, kein «Passwort
+  vergessen»): `VORLAGE_EMAIL` und `VORLAGE_PASSWORT` in
+  `src/lib/demo/konfig.ts` (Passwort neu gesetzt am 04.12.2026, steht in
+  der Anleitung); Leerzeichen am Rand der Eingabe stören nicht.
 - Einrichtung Schritt für Schritt: `ANLEITUNG-NIDAU.md`.

@@ -8,7 +8,7 @@ import PoolClient from '@/components/onboarding/PoolClient'
 
 export const dynamic = 'force-dynamic'
 
-// Mitarbeiter Pool (Admins): Kandidaten nach Position mit Alter, Erfahrung,
+// Kandidaten Pool (Admins): Kandidaten nach Position mit Alter, Erfahrung,
 // Kontakt, Besprechung, Kommentar und Status; Ordner «Nicht geeignet» nur
 // für Admins (darfNichtGeeigneteSehen).
 export default async function PoolPage() {

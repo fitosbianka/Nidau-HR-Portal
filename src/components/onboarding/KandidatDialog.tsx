@@ -1,6 +1,6 @@
 'use client'
 
-// Dialog «Kandidat erfassen» und «Kandidat bearbeiten» (Mitarbeiter Pool).
+// Dialog «Kandidat erfassen» und «Kandidat bearbeiten» (Kandidaten Pool).
 
 import { useState, useTransition } from 'react'
 import { kandidatSpeichern } from '@/actions/onboarding'

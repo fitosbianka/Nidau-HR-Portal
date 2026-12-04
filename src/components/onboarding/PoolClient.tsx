@@ -1,6 +1,6 @@
 'use client'
 
-// Mitarbeiter Pool: Kandidaten nach Position, mit Alter, Erfahrung,
+// Kandidaten Pool: Kandidaten nach Position, mit Alter, Erfahrung,
 // Kontakt, Besprechung, Kommentar und Status (direkt änderbar). Zusagen
 // stehen unten mit Link in den Onboarding Prozess, der Ordner «Nicht
 // geeignet» ist eingeklappt und nur für Admins sichtbar.
@@ -130,8 +130,8 @@ export default function PoolClient({ kandidaten, positionen, heute, nichtGeeigne
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="eyebrow mb-1"><Link href="/admin/onboarding" className="hover:underline">Onboarding</Link></p>
-          <h1 className="page-title">Mitarbeiter Pool</h1>
-          <p className="mt-1.5 text-[12.5px] text-ink-3 max-w-2xl">Alle Bewerbungen nach Position. Der Status ist direkt in der Zeile änderbar; «Zusage» startet den Onboarding Prozess, «Nicht geeignet» legt die Person in den Ordner unten.</p>
+          <h1 className="page-title">Kandidaten Pool</h1>
+          <p className="mt-1.5 text-[12.5px] text-ink-3 max-w-2xl">Alle Bewerbungen nach Position, solange die Personen noch keine Mitarbeitenden sind. Der Status ist direkt in der Zeile änderbar; «Zusage» startet den Onboarding Prozess, «Nicht geeignet» legt die Person in den Ordner unten.</p>
         </div>
         <button onClick={() => setDialog({ offen: true, kandidat: null })} className="btn-primary flex items-center gap-2" disabled={tabelleFehlt}>
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>

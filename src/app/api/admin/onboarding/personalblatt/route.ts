@@ -8,8 +8,11 @@ import { zurichHeute } from '@/lib/zeitzone'
 
 // Personalblatt als ausfüllbares PDF (nur Admins): GET ?kandidat=<id> mit
 // den Angaben aus dem Pool vorbelegt und der Kandidaten ID als Referenz,
-// GET ?leer=1 ein leeres Blatt. dl=1 lädt herunter, sonst öffnet es sich im
-// Viewer. Das Erzeugen wird beim Kandidaten vermerkt (Schritt 1 erledigt).
+// ohne Kandidat ein leeres Blatt. Mit ausgefuellt=1 kommt das importierte
+// Personalblatt zurück (die hochgeladene Datei; fehlt sie wie in der
+// Vorlage, wird das Formular mit den gespeicherten Angaben gefüllt). dl=1
+// lädt herunter, sonst öffnet es sich im Viewer. Das Erzeugen wird beim
+// Kandidaten vermerkt (Schritt 1 erledigt).
 
 export const dynamic = 'force-dynamic'
 
@@ -30,10 +33,21 @@ export async function GET(req: NextRequest) {
     const admin = await createAdminClient()
     const k = await ladeKandidat(admin, kandidatId)
     if (!k) return NextResponse.json({ error: 'Kandidat nicht gefunden' }, { status: 404 })
-    bytes = await erzeugePersonalblatt({ praxis: PERSONALBLATT_PRAXIS, referenz: k.id, vorgabe: personalblattAusKandidat(k), heute })
-    name = personalblattDateiname(k)
-    if (!k.personalblatt_erzeugt_am) {
-      await admin.from('kandidaten').update({ personalblatt_erzeugt_am: new Date().toISOString() }).eq('id', k.id)
+    if (req.nextUrl.searchParams.get('ausgefuellt') === '1') {
+      if (!k.personalblatt) return NextResponse.json({ error: 'Für diesen Kandidaten ist kein Personalblatt importiert' }, { status: 404 })
+      let gespeichert: Uint8Array | null = null
+      if (k.personalblatt_pfad) {
+        const { data } = await admin.storage.from('employee-documents').download(k.personalblatt_pfad)
+        if (data) gespeichert = new Uint8Array(await data.arrayBuffer())
+      }
+      bytes = gespeichert ?? await erzeugePersonalblatt({ praxis: PERSONALBLATT_PRAXIS, referenz: k.id, vorgabe: k.personalblatt, heute: k.personalblatt_am?.slice(0, 10) ?? heute })
+      name = personalblattDateiname(k).replace(/\.pdf$/, '_ausgefuellt.pdf')
+    } else {
+      bytes = await erzeugePersonalblatt({ praxis: PERSONALBLATT_PRAXIS, referenz: k.id, vorgabe: personalblattAusKandidat(k), heute })
+      name = personalblattDateiname(k)
+      if (!k.personalblatt_erzeugt_am) {
+        await admin.from('kandidaten').update({ personalblatt_erzeugt_am: new Date().toISOString() }).eq('id', k.id)
+      }
     }
   } else {
     bytes = await erzeugePersonalblatt({ praxis: PERSONALBLATT_PRAXIS, referenz: null, vorgabe: {}, heute })

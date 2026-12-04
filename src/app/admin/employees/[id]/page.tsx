@@ -174,7 +174,7 @@ export default async function AdminDossierPage({
         isSelf={emp.id === user?.id}
       />
       <AccountingSection employee={emp} />
-      {personalblatt?.personalblatt && <PersonalblattSection daten={personalblatt.personalblatt} importiertAm={personalblatt.personalblatt_am} position={personalblatt.position} />}
+      {personalblatt?.personalblatt && <PersonalblattSection kandidatId={personalblatt.id} daten={personalblatt.personalblatt} importiertAm={personalblatt.personalblatt_am} position={personalblatt.position} />}
       {!extern && <HrSection employee={emp} salaryHistory={salaryHistory} bvg={bvg} />}
       {!extern && (
         <FerienAnteilSection employeeId={emp.id} vorname={(emp.full_name ?? '').split(' ')[0] || 'diese Person'} pensum={(emp as { pensum?: number | null }).pensum ?? null}

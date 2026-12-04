@@ -419,10 +419,27 @@ function erzeugeBestand(heute: string): Datenbestand {
     })
   })
 
-  // ── Onboarding (Mitarbeiter Pool und Onboarding Prozess) ──
+  // ── Onboarding (Kandidaten Pool und Onboarding Prozess) ──
   // Frei erfundene Kandidatinnen, Besprechungen relativ zu heute; eine
   // Zusage mit bereits importiertem Personalblatt, damit alle drei
-  // Schritte des Prozesses sichtbar sind.
+  // Schritte des Prozesses sichtbar sind. Dazu ein abgeschlossenes
+  // Onboarding: die Lernende (demo-e9) wurde über den Prozess angelegt, ihr
+  // ausgefülltes Personalblatt steht in der Personalakte (Abschnitt
+  // «Personalblatt (Onboarding)» und Dokument im Ordner Allgemeines).
+  const lernende = TEAM.find(p => p.id === 'demo-e9')!
+  const [lernendeVorname, lernendeNachname] = lernende.name.split(' ')
+  bestand.kandidaten.push({
+    id: 'vk-0', vorname: lernendeVorname, nachname: lernendeNachname, geburtsdatum: lernende.geburtstag, position: lernende.titel,
+    erfahrung: 'Schnupperlehre im Frühling, Lehrbeginn August', email: emailFuer(lernende.name), telefon: lernende.telefon, adresse: lernende.adresse,
+    besprechung_datum: '2026-05-12', besprechung_zeit: '16:00', kommentar: 'Zusage nach dem Gespräch, Lehrvertrag unterschrieben.', status: 'zusage',
+    personalblatt: beispielPersonalblatt({ vorname: lernendeVorname, nachname: lernendeNachname, geburtsdatum: lernende.geburtstag, position: lernende.titel, erfahrung: '', telefon: lernende.telefon, adresse: lernende.adresse, besprechungInTagen: null, kommentar: null, status: 'zusage' }, emailFuer(lernende.name)),
+    personalblatt_pfad: null, personalblatt_am: zurichZuIso('2026-06-18', '09:05'), personalblatt_erzeugt_am: zurichZuIso('2026-06-12', '14:30'),
+    mitarbeiter_id: lernende.id, erstellt_von: VORLAGE_USER_ID, created_at: zurichZuIso('2026-05-04', '10:00'), updated_at: zurichZuIso('2026-06-20', '11:15'),
+  })
+  // dieselbe AHV Nummer wie im Profil, damit Akte und Personalblatt übereinstimmen
+  const profilLernende = bestand.profiles.find(p => p.id === lernende.id)
+  if (profilLernende?.ahv_nummer) bestand.kandidaten[bestand.kandidaten.length - 1].personalblatt.ahv_nummer = profilLernende.ahv_nummer
+  dok(lernende.id, 'Personalblatt (Onboarding)', `personalblatt-${lernende.kuerzel.toLowerCase()}.pdf`, 'allgemein', '2026-06-20')
   KANDIDATEN_BEISPIELE.forEach((b, i) => {
     const erstellt = tagPlus(heute, -(20 + i * 3))
     bestand.kandidaten.push({
@@ -464,13 +481,13 @@ function emailKandidat(vorname: string, nachname: string): string {
 }
 
 /** Ausgefülltes Personalblatt einer Beispielkandidatin (alle Felder erfunden). */
-function beispielPersonalblatt(b: KandidatBeispiel): Record<string, string> {
+function beispielPersonalblatt(b: KandidatBeispiel, email = emailKandidat(b.vorname, b.nachname)): Record<string, string> {
   const [strasse, plzOrt] = b.adresse.split(', ')
   return {
     name: b.nachname, vorname: b.vorname, adresse: strasse, plz_ort: plzOrt ?? '', ahv_nummer: '756.1234.5678.97',
     geburtsdatum: `${b.geburtsdatum.slice(8, 10)}.${b.geburtsdatum.slice(5, 7)}.${b.geburtsdatum.slice(0, 4)}`,
     nationalitaet: 'Schweiz', heimatort: 'Nidau BE', aufenthaltsbewilligung: 'keine', iban_bank: 'CH93 0076 2011 6238 5295 7, Beispielbank',
-    handynummer: b.telefon, email: emailKandidat(b.vorname, b.nachname), zivilstand: 'Ledig', datum_hochzeit_scheidung: '',
+    handynummer: b.telefon, email, zivilstand: 'Ledig', datum_hochzeit_scheidung: '',
     anzahl_kinder: '0', kinderzulagen: 'Nein',
   }
 }

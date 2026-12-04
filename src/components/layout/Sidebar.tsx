@@ -215,7 +215,7 @@ const adminNavSections: NavSection[] = [
     label: 'Onboarding',
     items: [
       { href: '/admin/onboarding', label: 'Onboarding', icon: UserPlusIcon, exact: true },
-      { href: '/admin/onboarding/pool', label: 'Mitarbeiter Pool', icon: UsersIcon, sub: 1 },
+      { href: '/admin/onboarding/pool', label: 'Kandidaten Pool', icon: UsersIcon, sub: 1 },
       { href: '/admin/onboarding/prozess', label: 'Onboarding Prozess', icon: CheckCircleIcon, sub: 1 },
     ],
   },

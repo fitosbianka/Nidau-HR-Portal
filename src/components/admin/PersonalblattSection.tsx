@@ -7,12 +7,15 @@
 import { PERSONALBLATT_FELDER, type Personalblatt } from '@/lib/onboarding'
 import { formatDateTime } from '@/lib/utils'
 
-export default function PersonalblattSection({ daten, importiertAm, position }: { daten: Personalblatt; importiertAm: string | null; position: string }) {
+export default function PersonalblattSection({ kandidatId, daten, importiertAm, position }: { kandidatId: string; daten: Personalblatt; importiertAm: string | null; position: string }) {
   return (
     <div className="card p-6">
       <div className="flex items-center justify-between mb-5 gap-3 flex-wrap">
         <h2 className="text-sm font-semibold text-ink-2">Personalblatt (Onboarding)</h2>
-        <p className="text-[11px] text-ink-4">Beworben als {position}{importiertAm ? ` · importiert am ${formatDateTime(importiertAm)}` : ''}</p>
+        <div className="flex items-center gap-3">
+          <p className="text-[11px] text-ink-4">Beworben als {position}{importiertAm ? ` · importiert am ${formatDateTime(importiertAm)}` : ''}</p>
+          <a href={`/api/admin/onboarding/personalblatt?kandidat=${encodeURIComponent(kandidatId)}&ausgefuellt=1`} target="_blank" rel="noopener" className="btn-secondary text-xs py-1.5 px-3">PDF ansehen</a>
+        </div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4">
         {PERSONALBLATT_FELDER.map(f => (

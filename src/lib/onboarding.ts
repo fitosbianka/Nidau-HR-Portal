@@ -1,5 +1,5 @@
 // Onboarding (Recruiting, seit 03.12.2026): Kandidatinnen und Kandidaten im
-// «Mitarbeiter Pool» nach Position, Status (Kontaktiert, Vorstellungsgespräch
+// «Kandidaten Pool» nach Position, Status (Kontaktiert, Vorstellungsgespräch
 // vereinbart, Nicht geeignet, Zusage), Ordner «Nicht geeignet» nur für
 // Admins. Erfolgreiche Kandidaten durchlaufen den «Onboarding Prozess»: das
 // Portal erzeugt ein ausfüllbares Personalblatt mit dem Logo der Praxis, die

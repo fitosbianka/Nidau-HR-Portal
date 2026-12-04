@@ -6,7 +6,7 @@
 //   anwesend     «Jetzt anwesend» (braucht den TimeMoto Webhook)
 //   lohn         Lohnabrechnungen
 //   rechnungen   Admin Seite «Rechnungen» (gescannte Rechnungen, Zahlungen)
-//   onboarding   Recruiting: Mitarbeiter Pool und Onboarding Prozess mit
+//   onboarding   Recruiting: Kandidaten Pool und Onboarding Prozess mit
 //                Personalblatt
 
 export type Modul = 'hrDokumente' | 'kontrolle' | 'anwesend' | 'lohn' | 'rechnungen' | 'onboarding'

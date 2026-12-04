@@ -16,6 +16,9 @@ import {
   profilAusPersonalblatt, tabelleFehlt, TABELLE_FEHLT_TEXT, type KandidatEingabe, type KandidatStatus,
 } from '@/lib/onboarding'
 import { ladeKandidat } from '@/lib/onboarding-data'
+import { erzeugePersonalblatt } from '@/lib/onboarding-pdf'
+import { PERSONALBLATT_PRAXIS } from '@/lib/onboarding-praxis'
+import { zurichHeute } from '@/lib/zeitzone'
 import { EMAIL_RE, platzhalterEmail } from '@/lib/konto-status'
 import { istFunktion, istVerwaltungsFunktion } from '@/lib/funktionen'
 
@@ -186,14 +189,20 @@ export async function mitarbeiterAnlegen(e: MitarbeiterAnlegenEingabe) {
   }, { onConflict: 'id' })
   if (profileError) return { error: `Konto angelegt, aber das Profil konnte nicht gespeichert werden: ${profileError.message}` }
 
-  // Personalblatt als Dokument in die Personalakte legen
+  // Personalblatt als Dokument in die Personalakte legen: die hochgeladene
+  // Datei; fehlt sie (Vorlage), das Formular mit den gespeicherten Angaben
   const hinweise: string[] = []
-  if (k.personalblatt_pfad) {
-    const { data: datei, error: dlError } = await adminClient.storage.from(BUCKET).download(k.personalblatt_pfad)
-    if (dlError || !datei) hinweise.push('Die Personalblatt Datei konnte nicht in die Personalakte kopiert werden.')
-    else {
+  {
+    let inhalt: ArrayBuffer | Uint8Array | null = null
+    if (k.personalblatt_pfad) {
+      const { data: datei } = await adminClient.storage.from(BUCKET).download(k.personalblatt_pfad)
+      if (datei) inhalt = await datei.arrayBuffer()
+      else hinweise.push('Die hochgeladene Personalblatt Datei wurde nicht gefunden; in der Personalakte liegt das Formular mit den importierten Angaben.')
+    }
+    if (!inhalt) inhalt = await erzeugePersonalblatt({ praxis: PERSONALBLATT_PRAXIS, referenz: k.id, vorgabe: k.personalblatt, heute: zurichHeute() })
+    {
       const ziel = `${authUserId}/${Date.now()}_Personalblatt.pdf`
-      const { error: upError } = await adminClient.storage.from(BUCKET).upload(ziel, await datei.arrayBuffer(), { contentType: 'application/pdf', upsert: false })
+      const { error: upError } = await adminClient.storage.from(BUCKET).upload(ziel, inhalt, { contentType: 'application/pdf', upsert: false })
       if (upError) hinweise.push(`Die Personalblatt Datei konnte nicht abgelegt werden: ${upError.message}`)
       else {
         const { error: docError } = await adminClient.from('documents').insert({

@@ -179,6 +179,7 @@ function KandidatKarte({ k, kategorien, heute, ergebnis, onErgebnis, onChanged }
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2 text-[12px] text-ink-3">
               <span>Importiert am {k.personalblatt_am ? fmtZeitpunkt(k.personalblatt_am) : '–'}.</span>
+              <a href={`${pdfUrl}&ausgefuellt=1`} target="_blank" rel="noopener" className="btn-secondary text-xs py-1 px-2">Ausgefülltes Personalblatt ansehen</a>
               {!angelegt && <label className="btn-ghost text-xs py-1 px-2 cursor-pointer">Neu importieren<input ref={dateiRef} type="file" accept="application/pdf,.pdf" className="hidden" onChange={ev => { const f = ev.target.files?.[0]; if (f) void importieren(f) }} /></label>}
               {!angelegt && <button type="button" onClick={entfernen} disabled={isPending} className="btn-ghost text-xs py-1 px-2 text-blush-ink">Verwerfen</button>}
             </div>
@@ -301,7 +302,7 @@ export default function ProzessClient({ kandidaten, kategorien, heute, tabelleFe
 
       {offen.length === 0 ? (
         <div className="card p-6 text-center">
-          <p className="text-sm text-ink-3">Niemand im Onboarding. Im <Link href="/admin/onboarding/pool" className="font-semibold hover:underline">Mitarbeiter Pool</Link> den Status einer Person auf «Zusage» setzen, dann erscheint sie hier.</p>
+          <p className="text-sm text-ink-3">Niemand im Onboarding. Im <Link href="/admin/onboarding/pool" className="font-semibold hover:underline">Kandidaten Pool</Link> den Status einer Person auf «Zusage» setzen, dann erscheint sie hier.</p>
         </div>
       ) : offen.map(k => <KandidatKarte key={k.id} k={k} kategorien={kategorien} heute={heute} ergebnis={ergebnisse[k.id] ?? null} onErgebnis={e => setErgebnisse(prev => ({ ...prev, [k.id]: e }))} onChanged={refresh} />)}
 

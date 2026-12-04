@@ -101,7 +101,7 @@ eigenes Hosting, keine gemeinsamen Daten mit einer anderen Praxis.
 - **Onboarding (Recruiting, seit 03.12.2026):** Abschnitt «Onboarding» in der
   Sidebar (nur Admins, Modul `onboarding` in `src/config/module.ts`), Seiten
   `/admin/onboarding` (Stand, nächste Besprechungen, wer im Onboarding ist),
-  `/admin/onboarding/pool` («Mitarbeiter Pool») und
+  `/admin/onboarding/pool` («Kandidaten Pool») und
   `/admin/onboarding/prozess` («Onboarding Prozess»). Tabelle
   `public.kandidaten` (`supabase/onboarding.sql`, auch in `schema-nidau.sql`;
   bis zum Ausführen zeigen die Seiten `TABELLE_FEHLT_TEXT`), Lesen nur Rolle
@@ -118,7 +118,9 @@ eigenes Hosting, keine gemeinsamen Daten mit einer anderen Praxis.
   Ja / Nein) als ausfüllbares PDF mit Formularfeldern und dem Logo der Praxis
   (`src/lib/onboarding-pdf.ts`, Praxisangaben aus `PRAXIS` in
   `onboarding-praxis.ts`, Route `/api/admin/onboarding/personalblatt?kandidat=`,
-  Kandidaten ID als Feld `referenz`). Rücklauf über
+  Kandidaten ID als Feld `referenz`; mit `ausgefuellt=1` das importierte
+  Personalblatt, also die hochgeladene Datei oder, wenn sie fehlt, das
+  Formular mit den gespeicherten Angaben). Rücklauf über
   `/api/admin/onboarding/import` (POST PDF): `lesePersonalblatt` liest die
   Felder (nur digital ausgefüllte PDFs, keine Scans), Ablage als JSON beim
   Kandidaten und Datei unter `employee-documents/_onboarding/<id>/`;
@@ -126,11 +128,16 @@ eigenes Hosting, keine gemeinsamen Daten mit einer anderen Praxis.
   Adresse, Telefon, AHV Nummer, Zivilstand, Anzahl Kinder über
   `profilAusPersonalblatt`, dazu Funktion, Pensum, Eintritt; Konto nach
   Nidau Regel: Startpasswort ohne Einladungsmail oder Profil ohne Login),
-  legt das PDF als Dokument «Personalblatt (Onboarding)» in die Akte und
-  verknüpft `mitarbeiter_id`. Die Personalakte zeigt den Abschnitt
-  «Personalblatt (Onboarding)» (`PersonalblattSection`). Vorlage Modus:
-  Beispielkandidatinnen `KANDIDATEN_BEISPIELE` in `src/lib/demo/daten.ts`,
-  Anlegen erzeugt dort ein Profil ohne Login Konto.
+  legt das PDF als Dokument «Personalblatt (Onboarding)» in die Akte (die
+  hochgeladene Datei, sonst das gefüllte Formular) und verknüpft
+  `mitarbeiter_id`. Die Personalakte zeigt den Abschnitt «Personalblatt
+  (Onboarding)» mit «PDF ansehen» (`PersonalblattSection`). Benennung
+  (Bianka, 04.12.2026): «Kandidaten Pool», nicht «Mitarbeiter Pool». Vorlage
+  Modus: Beispielkandidatinnen `KANDIDATEN_BEISPIELE` in
+  `src/lib/demo/daten.ts` (eine Zusage mit importiertem Personalblatt, eine
+  mit verschicktem Blatt) und ein abgeschlossenes Onboarding der Lernenden
+  `demo-e9` (Kandidat `vk-0`, Personalblatt in der Personalakte als
+  Abschnitt und Dokument); Anlegen erzeugt dort ein Profil ohne Login Konto.
 - **Samstage:** pro Rolle nur so viele Selbstanmeldungen, wie der Bedarf
   des Samstags vorgibt (Standard je 1). Ist die Rolle besetzt, sieht die
   Person «Besetzt» statt «Ich kann», bereits Angemeldete bleiben, Admins

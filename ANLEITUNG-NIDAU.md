@@ -59,7 +59,7 @@ dann Vercel, dann die Adressen verbinden.
 9. Nur für eine Installation, die schon vor dem 03.12.2026 eingerichtet
    war: «SQL Editor», «New query», Inhalt von `supabase/onboarding.sql`
    einfügen, «Run». Das legt die Tabelle für die Seiten «Onboarding»
-   (Mitarbeiter Pool, Onboarding Prozess) an. Bei einer neuen Installation
+   (Kandidaten Pool, Onboarding Prozess) an. Bei einer neuen Installation
    ist das schon in `schema-nidau.sql` enthalten.
 
 ## Teil C, Vercel (10 Minuten)
@@ -184,7 +184,7 @@ dann Vercel, dann die Adressen verbinden.
   hochladen (jede Datei), mit Zahlungsdatum abhaken, Ordner pro
   Zahlungsmonat, Auswertung der Zahlungen pro Woche und Monat. Im Vorlage
   Login mit Beispielrechnungen.
-- Abschnitt «Onboarding» (nur Admins): Mitarbeiter Pool mit den
+- Abschnitt «Onboarding» (nur Admins): Kandidaten Pool mit den
   Bewerbungen nach Funktion (Alter, Erfahrung, Kontakt, Besprechung,
   Kommentar, Status; Ordner «Nicht geeignet» nur für Admins) und Onboarding
   Prozess für Zusagen: Personalblatt mit dem Nidau Logo als ausfüllbares

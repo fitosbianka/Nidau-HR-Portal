@@ -12,7 +12,7 @@ import { modulAktiv } from '@/config/module'
 export const dynamic = 'force-dynamic'
 
 // Onboarding, Startseite (Admins): Stand des Recruitings mit den zwei
-// Unterseiten «Mitarbeiter Pool» (Kandidaten nach Position und Status) und
+// Unterseiten «Kandidaten Pool» (Kandidaten nach Position und Status) und
 // «Onboarding Prozess» (Zusagen: Personalblatt erzeugen, Import, Anlegen).
 
 function Zahl({ label, wert, href, cls }: { label: string; wert: number; href: string; cls: string }) {
@@ -46,7 +46,7 @@ export default async function OnboardingPage() {
       <div>
         <h1 className="page-title">Onboarding</h1>
         <p className="mt-1.5 text-[12.5px] text-ink-3 max-w-2xl">
-          Recruiting an einer Stelle: Kandidatinnen und Kandidaten im Mitarbeiter Pool nach Position, Status und Besprechung.
+          Recruiting an einer Stelle: Kandidatinnen und Kandidaten im Kandidaten Pool nach Position, Status und Besprechung.
           Nach der Zusage läuft der Onboarding Prozess mit dem Personalblatt der Praxis, aus dem das Portal die Personalakte anlegt.
         </p>
       </div>
@@ -65,7 +65,7 @@ export default async function OnboardingPage() {
         <div className="card overflow-hidden">
           <div className="px-5 py-3.5 border-b border-edge-soft flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-ink-2">Nächste Besprechungen</h2>
-            <Link href="/admin/onboarding/pool" className="text-xs font-semibold text-ink-4 hover:text-ink-2 hover:underline underline-offset-2">Mitarbeiter Pool →</Link>
+            <Link href="/admin/onboarding/pool" className="text-xs font-semibold text-ink-4 hover:text-ink-2 hover:underline underline-offset-2">Kandidaten Pool →</Link>
           </div>
           {besprechungen.length === 0 ? (
             <p className="px-5 py-4 text-xs text-ink-4">Keine Besprechung geplant. Datum und Zeit stehen beim Kandidaten im Pool.</p>
@@ -115,7 +115,7 @@ export default async function OnboardingPage() {
       <div className="card p-5">
         <h2 className="text-sm font-semibold text-ink-2 mb-3">So läuft es</h2>
         <ol className="space-y-2 text-[12.5px] text-ink-2">
-          <li className="flex gap-3"><span className="w-5 h-5 rounded-full bg-lilac-bg text-lilac-ink text-[11px] font-bold flex items-center justify-center flex-shrink-0">1</span><span><span className="font-semibold">Mitarbeiter Pool.</span> Bewerbung erfassen: Name, Geburtsdatum, Position, Erfahrung, Kontakt, Datum der Besprechung, Kommentar. Status «Kontaktiert» oder «Vorstellungsgespräch vereinbart»; wer nicht passt, kommt mit «Nicht geeignet» in den Ordner (nur Admins).</span></li>
+          <li className="flex gap-3"><span className="w-5 h-5 rounded-full bg-lilac-bg text-lilac-ink text-[11px] font-bold flex items-center justify-center flex-shrink-0">1</span><span><span className="font-semibold">Kandidaten Pool.</span> Bewerbung erfassen: Name, Geburtsdatum, Position, Erfahrung, Kontakt, Datum der Besprechung, Kommentar. Status «Kontaktiert» oder «Vorstellungsgespräch vereinbart»; wer nicht passt, kommt mit «Nicht geeignet» in den Ordner (nur Admins).</span></li>
           <li className="flex gap-3"><span className="w-5 h-5 rounded-full bg-lilac-bg text-lilac-ink text-[11px] font-bold flex items-center justify-center flex-shrink-0">2</span><span><span className="font-semibold">Zusage.</span> Der Status «Zusage» bringt die Person in den Onboarding Prozess. Dort das Personalblatt mit dem Logo der Praxis erzeugen und per E-Mail schicken.</span></li>
           <li className="flex gap-3"><span className="w-5 h-5 rounded-full bg-lilac-bg text-lilac-ink text-[11px] font-bold flex items-center justify-center flex-shrink-0">3</span><span><span className="font-semibold">Rücklauf importieren.</span> Das digital ausgefüllte Personalblatt hochladen; das Portal liest alle Felder und zeigt sie zur Kontrolle.</span></li>
           <li className="flex gap-3"><span className="w-5 h-5 rounded-full bg-lilac-bg text-lilac-ink text-[11px] font-bold flex items-center justify-center flex-shrink-0">4</span><span><span className="font-semibold">Mitarbeiterin anlegen.</span> Funktion, Pensum und Eintritt ergänzen, Portal Konto mit Startpasswort oder ohne Konto. Die Angaben landen in der Personalakte unter Mitarbeiter, das Personalblatt als Dokument.</span></li>

@@ -165,7 +165,7 @@ dann Vercel, dann die Adressen verbinden.
 ## Vorlage Login (Präsentation mit Beispieldaten)
 
 - Adresse des Portals aufrufen, anmelden mit `nidau@dentalpraxis.ch` und
-  dem Passwort `Nidau2026` (Stand 04.12.2026). Dieses Login hat kein Konto
+  dem Passwort `Nidau1234`. Dieses Login hat kein Konto
   in Supabase, darum gibt es dafür kein «Passwort vergessen» und keine
   Mail; es zeigt ausschliesslich erfundene Beispieldaten und berührt die
   echte Datenbank nie. Es funktioniert auch, wenn das Supabase Projekt

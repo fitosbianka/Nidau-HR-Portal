@@ -136,6 +136,10 @@ export default async function MitarbeiterPage() {
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><rect x="3" y="4" width="18" height="4" rx="1" /><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" /><path d="M10 12h4" /></svg>
             Ehemalige ({ehemaligeAnzahl})
           </Link>
+          <Link href="/admin/mitarbeiter/import" className="btn-secondary flex items-center gap-2" title="Mehrere Personen aus einer Import Datei anlegen, mit Dokumenten">
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" /></svg>
+            Importieren
+          </Link>
           <InviteEmployeeModal />
         </div>
       </div>

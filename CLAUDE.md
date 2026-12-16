@@ -138,6 +138,33 @@ eigenes Hosting, keine gemeinsamen Daten mit einer anderen Praxis.
   mit verschicktem Blatt) und ein abgeschlossenes Onboarding der Lernenden
   `demo-e9` (Kandidat `vk-0`, Personalblatt in der Personalakte als
   Abschnitt und Dokument); Anlegen erzeugt dort ein Profil ohne Login Konto.
+- **Mitarbeiter Import (Bianka, 16.12.2026, Seite
+  `/admin/mitarbeiter/import`, Knopf «Importieren» auf der Mitarbeiter
+  Seite):** beim Aufbau des echten Portals kommen die Mitarbeitenden aus
+  einer Import Datei, nie aus dem Code und nie aus dem Chat (Personaldaten
+  gehören weder ins Repo noch in eine Unterhaltung). Die Datei ist ein ZIP
+  mit `mitarbeitende.json` (`IMPORT_FORMAT`, Felder name, funktion, pensum,
+  eintritt, geburtstag, adresse, telefon, ahv, zivilstand, kinder,
+  bruttolohn100, monatslohn, ordner, dokumente; Daten dd.mm.yyyy oder
+  yyyy-mm-dd) und einem Ordner pro Person mit ihren Dokumenten; eine JSON
+  Datei allein geht ohne Dokumente. Reine Logik in
+  `src/lib/mitarbeiter-import.ts` (`parseImportDatei` meldet Fehler statt
+  zu werfen, `dokumenteZuordnen`: jede bekannte Datei im Ordner wird ein
+  Dokument, Bezeichnung und Ordner der Personalakte aus den Angaben oder dem
+  Dateinamen über `kategorieAusDateiname`, `.DS_Store` und `__MACOSX`
+  ignoriert). Vorschau mit Vorprüfung der Namen (`importVorpruefen`),
+  vorhandene Namen werden übersprungen; `mitarbeiterImportieren` in
+  `src/actions/mitarbeiter-import.ts` legt pro Person ein Profil ohne Login
+  an (Platzhalter Adresse wie «Mitarbeiter hinzufügen» ohne E-Mail), mit
+  allen Angaben und dem ersten Eintrag im Lohn- und Pensumverlauf (ab
+  Eintritt, sonst ab heute); Admin und HR & Finanzen werden nicht importiert.
+  Die Dokumente gehen aus dem Browser direkt in den Speicher
+  (`createDocumentUploadUrl`, `finalizeDocumentUpload`), weil Server
+  Actions und Vercel grosse Dateien nicht durchlassen. Das Portal Konto
+  erstellt der Admin danach pro Person in der Personalakte unter «Zugriff»
+  mit E-Mail und Startpasswort (`kontoErstellen`, bestehender Weg). Im
+  Vorlage Login zeigt die Seite nur Vorschau und Hinweis. Tests in
+  `mitarbeiter-import.test.ts`.
 - **Samstage:** pro Rolle nur so viele Selbstanmeldungen, wie der Bedarf
   des Samstags vorgibt (Standard je 1). Ist die Rolle besetzt, sieht die
   Person «Besetzt» statt «Ich kann», bereits Angemeldete bleiben, Admins

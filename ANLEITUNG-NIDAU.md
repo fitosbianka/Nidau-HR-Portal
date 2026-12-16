@@ -112,6 +112,11 @@ dann Vercel, dann die Adressen verbinden.
    ohne Portal Konto geführt, alle Angaben (Personalakte, Standardwoche,
    Arbeitsplan, Zeiten, Dokumente) lassen sich trotzdem erfassen. In der
    Liste steht dann «Ohne Portal Konto».
+   Mehrere Personen auf einmal: «Mitarbeiter», «Importieren». Dort lädst
+   du eine ZIP Datei mit `mitarbeitende.json` und einem Ordner pro Person
+   mit ihren Dokumenten hoch (Aufbau der Datei steht auf der Seite). Die
+   Vorschau zeigt, wer neu ist; «Importieren» legt die Profile ohne Portal
+   Konto an und legt die Dokumente in die Personalakten.
 3. Konto später erstellen: Personalakte der Person, Abschnitt «Zugriff»,
    E-Mail eintragen, «Konto erstellen». Das Portal zeigt einmalig ein
    Startpasswort, das du kopierst und der Person weitergibst (zum
